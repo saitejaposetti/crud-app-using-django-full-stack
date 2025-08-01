@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}All Employees{% endblock %}
+{% block content %}
+<h1 class="mb-4">All Employees</h1>
+<a href="{% url 'addemployee' %}" class="btn btn-success mb-3">Add New Employee</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Employee ID</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Phone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for emp in allemployees %}
+        <tr>
+            <td><a href="{% url 'singleemployee' emp.id %}">{{ emp.employeename }}</a></td>
+            <td>{{ emp.employeeid }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.address }}</td>
+            <td>{{ emp.phone }}</td>
+            <td>
+                <a href="{% url 'updateemployee' emp.id %}" class="btn btn-primary btn-sm">Edit</a>
+                <a href="{% url 'deleteemployee' emp.id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">No employees found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
